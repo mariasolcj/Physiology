@@ -1,0 +1,140 @@
+
+PAM analysis
+ibrary(readxl)
+library(ggplot2)
+
+db.PAM <- read_excel("Tulip_Junior Lab_2024_anemone_physio_Fv-Fm.xlsx")
+db.PAM[,2:3] <- lapply(db.PAM[,2:3], factor) #convert treatments to factors
+
+Convert 'value' and 'Date' columns to numeric and date formats respectively
+
+db.PAM$value <- as.numeric( db.PAM$value)
+
+db.PAM$day <- as.numeric( db.PAM$day)
+
+Convert 'salinity' and 'temperature' to factor
+
+db.PAM$salinity <- as.factor( db.PAM$salinity)
+db.PAM$temperature <- as.factor( db.PAM$temperature)
+
+PAM Plot for Day 1
+
+Filter out NAs
+
+db.PAM_clean <- db.PAM[complete.cases(db.PAM$temperature, db.PAM$salinity, db.PAM$value), ]
+
+Function to create plots for a specific day
+
+create_plots_for_day <- function(day_data, day) {
+day_data <- day_data[day_data$day == day, ]
+
+Print the data for verification
+
+print(head(day_data))
+
+Box plot
+
+boxplot <- ggplot(day_data, aes(x = temperature, y = value, fill = salinity)) +
+geom_boxplot(position = position_dodge(width = 0.9), alpha = 0.5) +
+scale_fill_manual(values = c("#56B4E9")) +
+labs(title = paste("Day", day), y = "Maximum Quantum Yield [Fv/Fm]", x = "Temperature", fill = "Salinity") +
+theme_minimal()
+
+Print the box plot
+
+print(boxplot)
+}
+
+Generate box plot for Day 1
+
+create_plots_for_day(db.PAM_clean, "1")
+
+PAM Plot for Day 8
+
+Filter out NAs
+
+db.PAM_clean <- db.PAM[complete.cases(db.PAM$temperature, db.PAM$salinity, db.PAM$value), ]
+
+Function to create plots for a specific day
+
+create_plots_for_day <- function(day_data, day) {
+day_data <- day_data[day_data$day == day, ]
+
+Print the data for verification
+
+print(head(day_data))
+
+Box plot
+
+boxplot <- ggplot(day_data, aes(x = temperature, y = value, fill = salinity)) +
+geom_boxplot(position = position_dodge(width = 0.9), alpha = 0.5) +
+scale_fill_manual(values = c("#999999", "#E69F00", "#56B4E9")) +
+labs(title = paste("Day", day), y = "Maximum Quantum Yield [Fv/Fm]", x = "Temperature", fill = "Salinity") +
+theme_minimal()
+
+Print the box plot
+
+print(boxplot)
+}
+
+Generate box plot for Day 8
+
+create_plots_for_day(db.PAM_clean, "8")
+
+PAM Plot for Day 15
+
+Filter out NAs
+
+db.PAM_clean <- db.PAM[complete.cases(db.PAM$temperature, db.PAM$salinity, db.PAM$value), ]
+
+Function to create plots for a specific day
+
+create_plots_for_day <- function(day_data, day) {
+day_data <- day_data[day_data$day == day, ]
+
+Print the data for verification
+
+print(head(day_data))
+
+Box plot
+
+boxplot <- ggplot(day_data, aes(x = temperature, y = value, fill = salinity)) +
+geom_boxplot(position = position_dodge(width = 0.9), alpha = 0.5) +
+scale_fill_manual(values = c("#999999", "#E69F00", "#56B4E9")) +
+labs(title = paste("Day", day), y = "Maximum Quantum Yield [Fv/Fm]", x = "Temperature", fill = "Salinity") +
+theme_minimal()
+
+Print the box plot
+
+print(boxplot)
+}
+
+Generate box plot for Day 15
+
+create_plots_for_day(db.PAM_clean, "15")
+
+3 days combined
+
+db.PAM_clean <- db.PAM[complete.cases(db.PAM$temperature, db.PAM$salinity, db.PAM$value), ]
+
+Function to create plots for all days
+
+create_plots_for_days <- function(day_data) {
+
+Box plot for all days
+
+boxplot <- ggplot(day_data, aes(x = temperature, y = value, fill = salinity)) +
+geom_boxplot(position = position_dodge(width = 0.9), alpha = 0.5) +
+scale_fill_manual(values = c("#999999", "#E69F00", "#56B4E9")) +
+labs(y = "Maximum Quantum Yield [Fv/Fm]", x = "Temperature", fill = "Salinity") +
+facet_wrap(~ day) +
+theme_minimal()
+
+Print the box plot
+
+print(boxplot)
+}
+
+Generate box plots for all days
+
+create_plots_for_days(db.PAM_clean)
